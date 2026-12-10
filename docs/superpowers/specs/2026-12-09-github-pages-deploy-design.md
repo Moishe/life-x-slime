@@ -2,6 +2,8 @@
 
 ## Intent
 Publish the app at https://moishe.github.io/life-x-slime/ so it is usable on the web,
+(because the Moishe.github.io site has a custom domain, GitHub serves it at
+https://www.moishelettvin.com/life-x-slime/ and redirects the github.io URL there),
 built and deployed automatically from this repo whenever `main` changes.
 
 ## Goals

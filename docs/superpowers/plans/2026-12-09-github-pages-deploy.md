@@ -97,7 +97,7 @@ git commit -m "Serve production builds under /life-x-slime/"
 
 - [ ] **Step 1: Write the workflow**
 
-Trigger `on: push: branches: [main]` plus `workflow_dispatch`. Permissions `contents: read`, `pages: write`, `id-token: write`. Concurrency group `pages`, no cancel-in-progress. One job `deploy` on `ubuntu-latest` with environment `github-pages` and `url: ${{ steps.deployment.outputs.page_url }}`. Steps: checkout v4, setup-node v4 with `node-version: 24` and `cache: npm`, `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, configure-pages v5, upload-pages-artifact v3 with `path: dist`, deploy-pages v4 with `id: deployment`.
+Trigger `on: push: branches: [main]` plus `workflow_dispatch`. Permissions `contents: read`, `pages: write`, `id-token: write`. Concurrency group `pages`, no cancel-in-progress. One job `deploy` on `ubuntu-latest` with environment `github-pages` and `url: ${{ steps.deployment.outputs.page_url }}`. Steps: checkout v7, setup-node v7 with `node-version: 24` and `cache: npm`, `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, configure-pages v6, upload-pages-artifact v5 with `path: dist`, deploy-pages v5 with `id: deployment`. Use current majors built for Node 24: deploy-pages v4 cannot find the uploaded artifact when the runner forces it onto Node 24.
 
 - [ ] **Step 2: Validate the YAML**
 
